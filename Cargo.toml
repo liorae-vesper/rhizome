@@ -1,9 +1,9 @@
 [package]
-name = "crwst"
+name = "rhizome"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.98"
-description = "A batteries-included Rust project template"
+description = "Farm management and agricultural record-keeping"
 # Nothing in the template should ever be published by accident.
 publish = false
 
@@ -22,6 +22,7 @@ missing_docs = "warn"
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
+must_use_candidate = "allow"
 # A failure must be returned as an error, not crash the process.
 # `clippy.toml` exempts test code, where panicking is how a test reports failure.
 unwrap_used = "deny"
@@ -31,3 +32,25 @@ panic = "deny"
 todo = "deny"
 unimplemented = "deny"
 unreachable = "deny"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+base64 = "0.22"
+bigdecimal = { version = "0.4", features = ["serde"] }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+rusqlite = { version = "0.41", features = ["bundled", "functions", "backup"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }
+geo = { version = "0.34", default-features = false }
+getrandom = "0.4"
+hex = "0.4"
+num-integer = "0.1"
+pbkdf2 = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.11"
+subtle = "2.6"
+thiserror = "2"
+uuid = { version = "1", features = ["v7", "serde"] }
+
+[dev-dependencies]
+tempfile = "3"

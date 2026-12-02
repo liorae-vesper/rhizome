@@ -1,14 +1,34 @@
-# Rust project template
+# Rhizome
 
-A small, batteries-included starting point for Rust projects. It gives a new
-repository a reproducible toolchain, one task interface for every check, Git
-hooks that enforce formatting and Conventional Commits, dependency policy and
-vulnerability auditing, a shared compiler cache, and CI that runs the same
-gates — without adding a task runner, a build system, or any architectural
-opinion about what the crate should do.
+Rhizome is a Rust port of the Rizoma farm management service. It starts an HTTP
+server, opens SQLite, and applies the published Rizoma schema migrations.
+`GET /health` returns `{"status":"ok"}`.
 
-The crate itself is deliberately trivial (`crwst::greeting()`). This repository
-is a development-tooling template, not an application skeleton.
+The Rust library provides farm and plot management, species and crop cycles,
+field journals and corrections, task planning, harvests, inventory and lot
+traceability. It also supports user profiles, password sessions, farm
+invitations, membership and permission checks, audit history, and database
+backup and recovery. These operations are available through the Rust API.
+
+The geometry module supports all seven GeoJSON geometry types and planar
+spatial predicates. Run `cargo doc --no-deps --open` and open the `geometry`
+module for validation rules and a runnable containment example.
+
+## Run locally
+
+```sh
+cargo run
+curl http://127.0.0.1:8080/health
+```
+
+| Setting | Default |
+| --- | --- |
+| `RHIZOME_HTTP_HOST` | `127.0.0.1` |
+| `RHIZOME_HTTP_PORT` | `8080` |
+| `RHIZOME_DATABASE_URL` | `rhizome.sqlite` |
+
+The settings also accept the corresponding `RIZOMA_` environment variables.
+The database setting accepts a SQLite path or a `jdbc:sqlite:` URL from Rizoma.
 
 ## What is in the box
 
@@ -46,31 +66,6 @@ That covers unit tests in `#[cfg(test)]` modules and integration tests under
 the three restriction lints named after them: a test that unwraps something the
 compiler can see through still trips `unnecessary_literal_unwrap`, because that
 lint is about the code being pointless, not about panicking.
-
-## Start a new project from the template
-
-```sh
-# Point this at wherever the template lives: a Git URL, or a local path.
-TEMPLATE_URL=<the-url-or-path-of-this-template>
-
-git clone "$TEMPLATE_URL" my-project
-cd my-project
-# Start a fresh history: the template's commits are not yours.
-rm -rf .git && git init -b main
-```
-
-Then rename the crate. `crwst` appears in these places:
-
-| File | What to change |
-| --- | --- |
-| `Cargo.toml` | `[package] name` (and `description`) |
-| `src/lib.rs` | the doctest and the greeting text |
-| `src/main.rs` | the `crwst::` path |
-| `tests/smoke.rs` | the `crwst::` path |
-| `README.md` | this file |
-
-`Cargo.lock` updates itself on the next `cargo` command. Nothing else refers to
-the crate name: the tool configuration is name-agnostic.
 
 ## Setup
 
